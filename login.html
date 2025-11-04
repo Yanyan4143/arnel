@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login — Realtime Chat</title>
+<style>
+body{font-family:Inter,system-ui,Segoe UI,Arial;margin:0;background:#f3f4f6;display:flex;justify-content:center;align-items:center;height:100vh;}
+.card{background:#fff;padding:28px;border-radius:12px;box-shadow:0 10px 30px rgba(2,6,23,.08);width:360px;}
+.title{font-size:20px;font-weight:700;margin-bottom:12px;color:#111;text-align:center;}
+input{width:100%;padding:10px;margin-top:8px;border:1px solid #e5e7eb;border-radius:8px;}
+button{width:100%;padding:10px;border-radius:8px;border:none;font-weight:600;color:#fff;cursor:pointer;margin-top:8px;}
+#login-btn{background:#10b981;}
+.register-link{font-size:13px;color:#64748b;text-align:center;margin-top:12px;}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="title">Sign In</div>
+  <input id="email" type="text" placeholder="Email">
+  <input id="password" type="password" placeholder="Password">
+  <button id="login-btn">Login</button>
+  <div class="register-link">Don't have an account? <a href="register.html">Register</a></div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDGsrMnNQExMZeGFIjaSkPLQT5roavoA_I",
+  authDomain: "webchat-abb4b.firebaseapp.com",
+  databaseURL: "https://webchat-abb4b-default-rtdb.firebaseio.com",
+  projectId: "webchat-abb4b",
+  storageBucket: "webchat-abb4b.appspot.com",
+  messagingSenderId: "43273133975",
+  appId: "1:43273133975:web:a87126ce0c458b4990aed2",
+  measurementId: "G-J60G9CJJLF"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+const email = document.getElementById('email');
+const password = document.getElementById('password');
+const loginBtn = document.getElementById('login-btn');
+
+loginBtn.onclick = async ()=>{
+  try{
+    await signInWithEmailAndPassword(auth,email.value,password.value);
+    location.href='main.html';
+  } catch(e){ alert(e.message); }
+};
+
+onAuthStateChanged(auth,user=>{ if(user) location.href='main.html'; });
+</script>
+</body>
+</html>
